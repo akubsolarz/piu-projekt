@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Podróże</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <header class="site-header">
+        <div class="logo" aria-hidden="true">🌎</div>
+
+        <div class="header-text">
+          <h1 class="site-title">Podróże</h1>
+        </div>
+
+        <div class="userbar" aria-label="Panel użytkownika">
+          <div class="userbar-row">
+            <span id="userStatus" class="user-status">Niezalogowany</span>
+            <button id="btnLogout" class="btn small danger" type="button" hidden>
+              Wyloguj
+            </button>
+          </div>
+          <div class="userbar-row">
+            <button id="btnlogin" class="btn small" type="button">
+              Logowanie
+            </button>
+            <a class="btn-link small secondary" href="#pogoda">Pogoda</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- NAV -->
+      <nav class="site-nav" aria-label="Nawigacja">
+        <a href="#galeria">Galeria</a>
+        <a href="#login">Konto</a>
+        <a href="#ulubione">Ulubione</a>
+        <a href="#porownanie">Porównanie</a>
+        <a href="#pogoda">Pogoda</a>
+      </nav>
+
+      <!-- MAIN -->
+      <main class="site-main" id="start">
+        <!-- GALERIA -->
+        <section class="section" id="galeria">
+          <h2>Galeria</h2>
+
+          <section class="gallery" aria-label="Galeria zdjęć">
+            <figure class="item">
+              <picture>
+                <source media="(min-width: 900px)" srcset="img/warszawa_1000.jpg" />
+                <img
+                  src="img/warszawa_500.jpg"
+                  alt="warszawa"
+                  loading="lazy"/>
+              </picture>
+              <figcaption>Warszawa</figcaption>
+            </figure>
+
+            <figure class="item">
+              <picture>
+                <source
+                  media="(min-width: 900px)"
+                  srcset="img/stockholm_1000.jpg"/>
+                <img
+                  src="img/stockholm_500.jpg"
+                  alt="Stockholm"
+                  loading="lazy"/>
+              </picture>
+              <figcaption>Stockholm</figcaption>
+            </figure>
+
+            <figure class="item">
+              <picture>
+                <source
+                  media="(min-width: 900px)"
+                  srcset="img/berlin_1000.jpg"/>
+                <img
+                  src="img/berlin_500.jpg"
+                  alt="Berlin"
+                  loading="lazy"/>
+              </picture>
+              <figcaption>Berlin</figcaption>
+            </figure>
+
+            <figure class="item">
+              <picture>
+                <source
+                  media="(min-width: 900px)"
+                  srcset="img/paris_1000.jpg"/>
+                <img
+                  src="img/paris_500.jpg"
+                  alt="Paryż"
+                  loading="lazy"/>
+              </picture>
+              <figcaption>Paryż</figcaption>
+            </figure>
+          </section>
+
+         
+        </section>
+
+        <!-- logowanie -->
+        <section class="section" id="login">
+          <h2>Konto użytkownika</h2>
+
+          <div class="login-grid">
+            <form id="registerForm" class="panel">
+              <h3>Rejestracja</h3>
+              <label>Email<input id="regEmail" type="email" autocomplete="email" required /></label>
+              <label>Hasło<input id="regPass" type="password" autocomplete="new-password" minlength="6" required/></label>
+              <button class="btn" type="submit">Utwórz konto</button>
+              <div id="regStatus" class="status" aria-live="polite"></div>
+            </form>
+
+            <form id="loginForm" class="panel">
+              <h3>Logowanie</h3>
+              <label>Email<input id="logEmail" type="email" autocomplete="email" required /></label>
+              <label>Hasło<input id="logPass" type="password" autocomplete="current-password" required/></label>
+              <button class="btn" type="submit">Zaloguj</button>
+              <div id="logStatus" class="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ulubione -->
+        <section class="section" id="ulubione">
+          <h2>Ulubione lokalizacje</h2>
+          <div class="panel">
+            <div class="favorites-row">
+              <input id="favInput" type="text" placeholder="Dodaj miasto "/>
+              <button id="favAddBtn" class="btn" type="button">Dodaj do ulubionych</button>
+            </div>
+            <div id="favStatus" class="status" aria-live="polite"></div>
+            <ul id="favList" class="fav-list" aria-label="Lista ulubionych"></ul>
+          </div>
+        </section>
+        <!-- porównanie -->
+        <section class="section" id="porownanie">
+          <h2>Porównanie miast (2-4)</h2>
+          <form id="compareForm" class="panel">
+            <div class="compare-grid">
+              <label>Miasto 1<input id="cmp1" type="text" placeholder="np. Warsaw" required /></label>
+              <label>Miasto 2<input id="cmp2" type="text" placeholder="np. Berlin" required /></label>
+              <label>Miasto 3<input id="cmp3" type="text" placeholder="opcjonalnie" /></label>
+              <label>Miasto 4<input id="cmp4" type="text" placeholder="opcjonalnie" /></label>
+            </div>
+            <div class="compare-actions">
+              <button class="btn" type="submit">Pobierz porównanie</button>
+            </div>
+            <div id="cmpStatus" class="status" aria-live="polite"></div>
+            <div class="table-wrap" role="region" aria-label="Tabela porównania" tabindex="0">
+              <table class="cmp-table">
+                <thead>
+                  <tr>
+                    <th>Miasto</th>
+                    <th>Temp (°C)</th>
+                    <th>Wiatr (km/h)</th>
+                    <th>Warunki</th>
+                    <th>Szansa opadów dziś (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="cmpBody"></tbody>
+              </table>
+            </div>
+          </form>
+        </section>
+
+        <!-- pogoda  -->
+        <section class="section" id="pogoda">
+          <h2>Pogoda na podróż</h2>
+          <div class="api-grid">
+            
+            <div class="api-card">
+              <h3>Pogoda teraz</h3>
+              <form id="weatherForm" class="api-form">
+                <input id="weatherCity" name="weatherCity" type="text"placeholder="Miasto" required autocomplete="off"/>
+                <button class="btn" type="submit">Pobierz</button>
+              </form>
+
+              <div id="weatherStatus" class="api-status" aria-live="polite"></div>
+              <pre id="weatherOut" class="api-out"></pre>
+            </div>
+
+            
+            <div class="api-card">
+              <h3>Prognoza na dzień</h3>
+              <form id="forecastForm" class="api-form">
+                <input id="forecastCity" name="forecastCity" type="text" placeholder="Miasto, np. Warszawa / Warsaw" requiredautocomplete="off"/>
+                <input id="forecastDate" name="forecastDate" type="date" required />
+                <button class="btn" type="submit">Pobierz</button>
+              </form>
+
+              <div id="forecastStatus" class="api-status" aria-live="polite"></div>
+              <pre id="forecastOut" class="api-out"></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      
+      <footer class="site-footer">
+        <p>&copy; 2026 Jakub Solarz</p>
+      </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
